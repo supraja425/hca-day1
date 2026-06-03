@@ -50,6 +50,7 @@ internal class Program
 
         // Display only the first 10 records
         // Imagine these 1000 records being used for testing
+
         foreach (var patient in patients.Take(10))
         {
             Console.WriteLine(
@@ -58,8 +59,11 @@ internal class Program
                 $"Age: {patient.Age} | " +
                 $"City: {patient.City} | " +
                 $"Active: {patient.Active}");
+            string json = JsonConvert.SerializeObject(patient, Formatting.Indented);
+            Console.WriteLine(json);
 
         }
+        
 
         Console.WriteLine();
         Console.WriteLine("Remaining 990 records were generated but not displayed.");
