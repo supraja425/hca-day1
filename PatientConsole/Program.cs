@@ -52,8 +52,12 @@ internal class Program
         // Imagine these 1000 records being used for testing
         foreach (var patient in patients.Take(10))
         {
-            string json = JsonConvert.SerializeObject(patient, Formatting.Indented);
-            Console.WriteLine(json);
+            Console.WriteLine(
+                $"ID: {patient.PatientId} | " +
+                $"Name: {patient.Name} | " +
+                $"Age: {patient.Age} | " +
+                $"City: {patient.City} | " +
+                $"Active: {patient.Active}");
 
         }
 
